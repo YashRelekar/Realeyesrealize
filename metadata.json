@@ -1,0 +1,6 @@
+{
+  "name": "RoboFace",
+  "description": "Edge-to-edge landscape PWA robot face display with expressive animated pixel-matrix eyes.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

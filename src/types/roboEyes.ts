@@ -22,10 +22,10 @@ export const COLOR_PRESETS: ColorPreset[] = [
 ];
 
 export interface EyeGeometrySettings {
-  width: number;       // 24..64 virtual units
-  height: number;      // 24..64 virtual units
-  borderRadius: number;// 2..24 virtual units
-  spaceBetween: number;// 6..36 virtual units
+  width: number;       // 24..128 virtual units
+  height: number;      // 24..128 virtual units
+  borderRadius: number;// 2..48 virtual units
+  spaceBetween: number;// 6..72 virtual units
 }
 
 export interface RoboEyesSettings {
@@ -53,10 +53,10 @@ export const DEFAULT_ROBO_SETTINGS: RoboEyesSettings = {
   matrixDensity: 'coarse',
   colorPreset: 'ice-cyan',
   geometry: {
-    width: 40,
-    height: 44,
-    borderRadius: 10,
-    spaceBetween: 14,
+    width: 80,
+    height: 88,
+    borderRadius: 20,
+    spaceBetween: 28,
   },
   autoBlink: true,
   idleWander: true,

@@ -412,10 +412,10 @@ export const ControlDrawer: React.FC<ControlDrawerProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {(
                   [
-                    { key: 'width', label: 'Eye Width', min: 24, max: 64 },
-                    { key: 'height', label: 'Eye Height', min: 24, max: 64 },
-                    { key: 'borderRadius', label: 'Corner Radius', min: 2, max: 24 },
-                    { key: 'spaceBetween', label: 'Eye Spacing', min: 6, max: 36 },
+                    { key: 'width', label: 'Eye Width', min: 24, max: 128 },
+                    { key: 'height', label: 'Eye Height', min: 24, max: 128 },
+                    { key: 'borderRadius', label: 'Corner Radius', min: 2, max: 48 },
+                    { key: 'spaceBetween', label: 'Eye Spacing', min: 6, max: 72 },
                   ] as const
                 ).map(({ key, label, min, max }) => (
                   <label

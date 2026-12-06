@@ -182,8 +182,25 @@ export class RoboEyesEngine {
   public step(dtRaw: number, reducedMotion: boolean): EyeRenderFrame {
     const dt = clamp(dtRaw, 0.001, 0.05);
     const now = performance.now() / 1000;
-    const { geometry, mood, cyclops, curious, autoBlink, idleWander, autoMoodCycle, sweat, hFlicker, vFlicker, micReactive } =
+    const { mood, cyclops, curious, autoBlink, idleWander, autoMoodCycle, sweat, hFlicker, vFlicker, micReactive } =
       this.settings;
+
+    // Scale the configured geometry down if it would overflow the virtual
+    // viewport (e.g. portrait fallback, where the aspect ratio is clamped).
+    const unscaledTotalW = cyclops
+      ? this.settings.geometry.width * 1.35
+      : this.settings.geometry.width * 2 + this.settings.geometry.spaceBetween;
+    const fit = Math.min(
+      1,
+      (this.virtualWidth * 0.96) / unscaledTotalW,
+      (this.virtualHeight * 0.96) / this.settings.geometry.height,
+    );
+    const geometry = {
+      width: this.settings.geometry.width * fit,
+      height: this.settings.geometry.height * fit,
+      borderRadius: this.settings.geometry.borderRadius * fit,
+      spaceBetween: this.settings.geometry.spaceBetween * fit,
+    };
 
     // 1. Blink timer recovery
     if (this.blinkTimer > 0) {

@@ -13,7 +13,7 @@ import {
   RoboEyesSettings,
 } from './types/roboEyes';
 
-const STORAGE_KEY = 'roboface-settings-v1';
+const STORAGE_KEY = 'roboface-settings-v2';
 
 function loadSettings(): RoboEyesSettings {
   try {

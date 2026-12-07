@@ -38,6 +38,11 @@ export function useMicrophoneReactivity(
 
     async function start() {
       try {
+        if (!window.isSecureContext) {
+          throw new Error(
+            'Microphone requires a secure connection (HTTPS). Open the app via https:// or localhost.'
+          );
+        }
         if (!navigator.mediaDevices?.getUserMedia) {
           throw new Error('Microphone input is not supported in this browser.');
         }
